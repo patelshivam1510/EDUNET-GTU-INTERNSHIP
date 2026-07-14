@@ -37,7 +37,7 @@ export default function LoginPage() {
             {/* Logo */}
             <div className="text-center mb-4">
               <div style={{ fontSize: 40 }} className="glow-orange"><FaCalendarCheck /></div>
-              <h1 style={{ fontSize: 24, fontWeight: 700, margin: '8px 0 4px', color: 'transparent' }}>BookEase</h1>
+              <h1 style={{ fontSize: 24, fontWeight: 700, margin: '8px 0 4px', color: '#fff' }}>BookEase</h1>
               <p className="text-muted small">Sign in to your account</p>
             </div>
 

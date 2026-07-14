@@ -4,7 +4,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_URL || '/api',
   timeout: 30000,
   headers: { 'Content-Type': 'application/json' },
 });
@@ -115,6 +115,7 @@ export const NotificationService = {
 export const CategoryService = {
   list:  () => API.get('/categories/'),
   getOne:(id)=> API.get(`/categories/${id}`),
+  getOptions: (name) => API.get(`/categories_data/${name}/options`),
 };
 
 export const FeedbackService = {

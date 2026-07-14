@@ -30,8 +30,7 @@ export default function Sidebar({ navItems, brandLabel, role }) {
             {user?.name?.charAt(0)?.toUpperCase() || '?'}
           </div>
           <div style={{ overflow: 'hidden' }}>
-            <div style={{ fontWeight: 600, fontSize: 13, color: 'transparent', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user?.name}</div>
-            <div style={{ fontSize: 11, color: 'var(--muted)', textTransform: 'capitalize' }}>{role || user?.role}</div>
+            <div style={{ fontWeight: 600, fontSize: 14, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user?.name}</div>
           </div>
         </div>
       </div>

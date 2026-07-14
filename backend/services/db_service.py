@@ -55,6 +55,47 @@ class DBService:
         return existing
 
     @staticmethod
+    def _match_value(doc_value, selector_value):
+        """Match a document field against a selector value, supporting MongoDB-style operators."""
+        if isinstance(selector_value, dict):
+            # Handle MongoDB-style operators
+            for op, operand in selector_value.items():
+                if op == '$lt':
+                    if doc_value is None or doc_value >= operand:
+                        return False
+                elif op == '$lte':
+                    if doc_value is None or doc_value > operand:
+                        return False
+                elif op == '$gt':
+                    if doc_value is None or doc_value <= operand:
+                        return False
+                elif op == '$gte':
+                    if doc_value is None or doc_value < operand:
+                        return False
+                elif op == '$ne':
+                    if doc_value == operand:
+                        return False
+                elif op == '$in':
+                    if doc_value not in operand:
+                        return False
+                elif op == '$nin':
+                    if doc_value in operand:
+                        return False
+                elif op == '$exists':
+                    if operand and doc_value is None:
+                        return False
+                    if not operand and doc_value is not None:
+                        return False
+                else:
+                    # Unknown operator, fall back to equality
+                    if doc_value != selector_value:
+                        return False
+            return True
+        else:
+            # Simple equality check
+            return doc_value == selector_value
+
+    @staticmethod
     def query_documents(collection, selector, limit=100, skip=0, fields=None, **kwargs):
         results = []
         with get_db() as conn:
@@ -63,7 +104,7 @@ class DBService:
                 doc = json.loads(row['data'])
                 match = True
                 for k, v in selector.items():
-                    if doc.get(k) != v:
+                    if not DBService._match_value(doc.get(k), v):
                         match = False
                         break
                 if match:

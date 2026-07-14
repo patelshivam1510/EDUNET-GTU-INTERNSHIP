@@ -26,6 +26,7 @@ def create_app():
             "origins": [
                 os.getenv('CLIENT_URL', 'http://localhost:3000'),
                 "http://localhost:3000",
+                "http://localhost:3001",
                 "http://localhost:5173",
             ],
             "methods": ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
@@ -44,6 +45,7 @@ def create_app():
     from routes.notification_routes import notification_bp
     from routes.feedback_routes import feedback_bp
     from routes.category_routes import category_bp
+    from routes.category_data_routes import category_data_bp
 
     app.register_blueprint(auth_bp,         url_prefix='/api/auth')
     app.register_blueprint(user_bp,         url_prefix='/api/users')
@@ -54,6 +56,7 @@ def create_app():
     app.register_blueprint(notification_bp, url_prefix='/api/notifications')
     app.register_blueprint(feedback_bp,     url_prefix='/api/feedback')
     app.register_blueprint(category_bp,     url_prefix='/api/categories')
+    app.register_blueprint(category_data_bp, url_prefix='/api/categories_data')
 
     # ─── Health Check ─────────────────────────────────────────────────
     @app.route('/api/health', methods=['GET'])

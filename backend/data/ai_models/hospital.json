@@ -1,0 +1,18 @@
+{
+  "category": "Hospital",
+  "aliases": ["Clinic"],
+  "peak_hours": ["09", "10", "14", "15"],
+  "late_arrival_rate_multiplier": 1.2,
+  "average_delay_per_person": 10,
+  "service_types": [
+    "General Consultation",
+    "Specialist Consultation",
+    "Follow-up Visit",
+    "Vaccination",
+    "Health Checkup",
+    "Lab Report Review",
+    "Dental Checkup",
+    "Eye Examination",
+    "Physiotherapy"
+  ]
+}

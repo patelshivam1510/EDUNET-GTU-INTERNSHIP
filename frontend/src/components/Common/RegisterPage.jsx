@@ -37,7 +37,7 @@ export default function RegisterPage() {
           <div className="card-body p-4 p-md-5">
             <div className="text-center mb-4">
               <div style={{ fontSize: 40 }} className="glow-orange"><FaCalendarCheck /></div>
-              <h1 style={{ fontSize: 24, fontWeight: 700, margin: '8px 0 4px', color: 'transparent' }}>Create Account</h1>
+              <h1 style={{ fontSize: 24, fontWeight: 700, margin: '8px 0 4px', color: '#fff' }}>Create Account</h1>
               <p className="text-muted small">Join BookEase for free</p>
             </div>
 

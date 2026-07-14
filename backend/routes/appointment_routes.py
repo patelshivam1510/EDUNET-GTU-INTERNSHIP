@@ -116,11 +116,20 @@ def book_appointment():
     user = DBService.get_document('users', g.user_id)
     user_name = user.get('name', 'Unknown') if user else 'Unknown'
 
-    # Wait time prediction
+    # Fetch previous appointments today for this provider to track real delays
+    previous_appointments = DBService.query_documents('appointments', {
+        'provider_id': data['provider_id'],
+        'date':        data['date'],
+        'time':        {'$lt': data['time']},
+        'status':      {'$in': ['confirmed', 'approved']},
+    })
+
+    # Wait time prediction based on real previous bookings
     wait_prediction = WatsonxService.predict_waiting_time(
         provider_id=provider['_id'],
         appointment_time=data['time'],
-        current_queue_size=len(existing),
+        appointment_date=data['date'],
+        previous_appointments=previous_appointments,
         avg_duration_minutes=provider.get('avg_duration_minutes', 30),
     )
 
@@ -487,7 +496,9 @@ def get_wait_time(apt_id):
         return jsonify({'error': 'Appointment not found'}), 404
 
     provider = DBService.get_document('providers', apt.get('provider_id', ''))
-    queue = DBService.count_documents('appointments', {
+    
+    # Fetch actual previous appointments for real-time delay calculation
+    previous_appointments = DBService.query_documents('appointments', {
         'provider_id': apt['provider_id'],
         'date':        apt['date'],
         'time':        {'$lt': apt['time']},
@@ -497,7 +508,8 @@ def get_wait_time(apt_id):
     prediction = WatsonxService.predict_waiting_time(
         provider_id=apt['provider_id'],
         appointment_time=apt['time'],
-        current_queue_size=queue,
+        appointment_date=apt['date'],
+        previous_appointments=previous_appointments,
         avg_duration_minutes=provider.get('avg_duration_minutes', 30) if provider else 30,
     )
     return jsonify({'wait_time': prediction}), 200

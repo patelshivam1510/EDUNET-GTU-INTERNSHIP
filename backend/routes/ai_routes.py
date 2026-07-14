@@ -50,7 +50,7 @@ def predict_wait():
         return jsonify({'error': msg}), 400
 
     provider = DBService.get_document('providers', data['provider_id'])
-    queue    = DBService.count_documents('appointments', {
+    previous_appointments = DBService.query_documents('appointments', {
         'provider_id': data['provider_id'],
         'date':        data['date'],
         'time':        {'$lt': data['time']},
@@ -59,7 +59,8 @@ def predict_wait():
     prediction = WatsonxService.predict_waiting_time(
         provider_id=data['provider_id'],
         appointment_time=data['time'],
-        current_queue_size=queue,
+        appointment_date=data['date'],
+        previous_appointments=previous_appointments,
         avg_duration_minutes=provider.get('avg_duration_minutes', 30) if provider else 30,
     )
     return jsonify({'prediction': prediction}), 200

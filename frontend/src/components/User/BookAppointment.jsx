@@ -23,6 +23,7 @@ export default function BookAppointment() {
   const [loading,      setLoading]     = useState(false);
   const [aiLoading,    setAiLoading]   = useState(false);
   const [booked,       setBooked]      = useState(null);
+  const [serviceOptions, setServiceOptions] = useState([]);
 
   useEffect(() => {
     CategoryService.list().then(r => setCategories(r.data.categories || [])).catch(() => {});
@@ -37,7 +38,23 @@ export default function BookAppointment() {
 
   useEffect(() => {
     if (selectedProvider && selectedDate) loadSlots();
-  }, [selectedProvider, selectedDate]);
+    
+    // Load category options if provider changes
+    if (selectedProvider) {
+      const catObj = categories.find(c => c._id === selectedProvider.category_id);
+      const catName = catObj ? catObj.name : selectedProvider.category;
+      if (catName) {
+        CategoryService.getOptions(catName).then(r => {
+          setServiceOptions(r.data.options || []);
+          if (r.data.options?.length > 0) {
+            setServiceType(r.data.options[0]); // auto-select first
+          } else {
+            setServiceType('');
+          }
+        }).catch(() => setServiceOptions([]));
+      }
+    }
+  }, [selectedProvider, selectedDate, categories]);
 
   const loadSlots = async () => {
     setLoading(true);
@@ -166,7 +183,7 @@ export default function BookAppointment() {
                   >
                     <div className="d-flex align-items-center gap-3">
                       <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(255, 107, 0, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}>
-                        {p.specialty?.charAt(0) || ''}
+                        {p.symbol || p.specialty?.charAt(0) || ''}
                       </div>
                       <div>
                         <div className="fw-semibold" style={{ fontSize: 14 }}>{p.name}</div>
@@ -305,7 +322,15 @@ export default function BookAppointment() {
 
           <div className="mb-3">
             <label className="form-label fw-semibold small">Service Type</label>
-            <input type="text" className="form-control" placeholder="e.g., General Consultation, Haircut…" value={serviceType} onChange={e => setServiceType(e.target.value)} required />
+            {serviceOptions.length > 0 ? (
+              <select className="form-select" value={serviceType} onChange={e => setServiceType(e.target.value)} required>
+                {serviceOptions.map((opt, idx) => (
+                  <option key={idx} value={opt}>{opt}</option>
+                ))}
+              </select>
+            ) : (
+              <input type="text" className="form-control" placeholder="e.g., General Consultation, Haircut…" value={serviceType} onChange={e => setServiceType(e.target.value)} required />
+            )}
           </div>
           <div className="mb-4">
             <label className="form-label fw-semibold small">Additional Notes</label>

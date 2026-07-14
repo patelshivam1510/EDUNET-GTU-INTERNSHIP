@@ -1,0 +1,17 @@
+{
+  "category": "College",
+  "aliases": ["School", "University"],
+  "peak_hours": ["09", "10", "11"],
+  "late_arrival_rate_multiplier": 1.5,
+  "average_delay_per_person": 5,
+  "service_types": [
+    "Admissions Counseling",
+    "Course Registration",
+    "Financial Aid Consultation",
+    "Academic Advising",
+    "Career Services",
+    "Student Housing Inquiry",
+    "Transcript Request",
+    "General Inquiry"
+  ]
+}

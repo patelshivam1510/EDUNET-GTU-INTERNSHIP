@@ -1,0 +1,17 @@
+{
+  "category": "Bank",
+  "peak_hours": ["12", "13", "14"],
+  "late_arrival_rate_multiplier": 0.8,
+  "average_delay_per_person": 3,
+  "service_types": [
+    "Savings Account Opening",
+    "Checking Account Inquiry",
+    "Loan Application",
+    "Mortgage Consultation",
+    "Credit Card Services",
+    "Locker Access",
+    "Fixed Deposit Inquiry",
+    "Investment Advisory",
+    "General Consulting"
+  ]
+}

@@ -59,7 +59,9 @@ export default function ProvidersSearch() {
             <div key={p._id} className="col-md-6 col-lg-4">
               <div className="card h-100 p-3" style={{ cursor: 'pointer' }} onClick={() => navigate(`/dashboard/book?provider=${p._id}`)}>
                 <div className="d-flex align-items-center gap-3 mb-3">
-                  <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'rgba(255, 107, 0, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, flexShrink: 0 }}></div>
+                  <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'rgba(255, 107, 0, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, flexShrink: 0 }}>
+                    {p.symbol || p.specialty?.charAt(0) || ''}
+                  </div>
                   <div>
                     <div className="fw-bold" style={{ fontSize: 14 }}>{p.name}</div>
                     <div className="text-muted small">{p.specialty}</div>
